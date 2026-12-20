@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXAMPREP HUB — Publish & Mobile QR Code</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #131b2e;
+      --line: #1e293b;
+      --primary: #4f46e5;
+      --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --good: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .container {
+      max-width: 580px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 36px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(79, 70, 229, 0.2);
+      color: #a5b4fc;
+      border: 1px solid rgba(79, 70, 229, 0.4);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .qr-box {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .qr-box img, .qr-box svg {
+      width: 240px;
+      height: 240px;
+      display: block;
+    }
+    .url-tag {
+      font-family: monospace;
+      font-size: 14px;
+      color: #818cf8;
+      background: rgba(79, 70, 229, 0.15);
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(79, 70, 229, 0.3);
+      display: inline-block;
+      margin-bottom: 24px;
+      word-break: break-all;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary-gradient);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+    }
+    .btn-secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+    .guide-box {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      text-align: left;
+    }
+    .guide-box h3 {
+      font-size: 15px;
+      margin-bottom: 10px;
+      color: #e2e8f0;
+    }
+    .guide-box ol {
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .guide-box code {
+      background: #090d16;
+      color: #38bdf8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+    .author-credit {
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">LIVE MOBILE ACCESS & PUBLISH</span>
+    <h1>EXAMPREP HUB</h1>
+    <p>Scan with your phone's camera to instantly open and test EXAMPREP HUB on mobile.</p>
+
+    <div class="qr-box">
+      <!-- Embedded verified QR SVG -->
+      <img src="qrcode.svg" alt="Scan QR Code to open EXAMPREP HUB" width="240" height="240">
+    </div>
+
+    <div>
+      <div class="url-tag">http://172.170.71.186:3000</div>
+    </div>
+
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <a href="index.html" class="btn btn-primary">Open Application in Browser →</a>
+      <a href="qrcode.svg" download="examprep-qr.svg" class="btn btn-secondary">Download QR Code SVG</a>
+    </div>
+
+    <div class="guide-box">
+      <h3>🚀 How to Publish to the Web</h3>
+      <ol>
+        <li><b>Vercel (Fastest):</b> Run <code>npx vercel</code> in this directory to get a public HTTPS link in 30 seconds.</li>
+        <li><b>GitHub Pages:</b> Push this folder to a GitHub repo and enable Pages under repository Settings.</li>
+        <li><b>Firebase Hosting:</b> Run <code>firebase deploy --only hosting</code>.</li>
+      </ol>
+    </div>
+
+    <div class="author-credit">
+      Created by <b>Dharaneedharan AM</b>
+    </div>
+  </div>
+</body>
+</html>
